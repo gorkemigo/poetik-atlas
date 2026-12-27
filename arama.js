@@ -1,42 +1,9 @@
 function initSearch() {
-  if (document.getElementById('srch-style')) return;
+  if (document.querySelector('.srch-wrap')) return;
 
   const aside = $('aside');
   if (!aside) return;
 
-  const style = document.createElement('style');
-  style.id = 'srch-style';
-  style.textContent = [
-    '.srch-wrap{margin:10px 0 6px}',
-    '.srch-box{position:relative;display:flex;align-items:center}',
-    '.srch-input{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 28px 8px 10px;font:14px "Segoe UI",system-ui,sans-serif;outline:none}',
-    '.srch-input:focus{border-color:var(--ink)}',
-    '.srch-clear{position:absolute;right:6px;border:0;background:transparent;color:var(--mute);cursor:pointer;font:15px "Segoe UI",system-ui,sans-serif;padding:2px 6px;display:none}',
-    '.srch-clear.srch-show{display:block}',
-    '.srch-count{font:12px "Segoe UI",system-ui,sans-serif;color:var(--mute);margin:6px 2px}',
-    '.srch-list{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}',
-    '.srch-item{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--ink);font:13.5px "Segoe UI",system-ui,sans-serif}',
-    '.srch-item:hover{border-color:var(--ink)}',
-    '.srch-head{display:flex;align-items:center;gap:7px;min-width:0}',
-    '.srch-dot{width:10px;height:10px;border-radius:50%;flex:none}',
-    '.srch-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '.srch-floor{margin-left:auto;font-size:11.5px;color:var(--mute);white-space:nowrap;flex:none}',
-    '.srch-title{font:italic 13px Georgia,serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:17px}',
-    '.srch-snip{font:12.5px/1.4 Georgia,serif;color:var(--mute);padding-left:17px;margin-top:2px}',
-    '.srch-snip mark{background:#e9dec5;color:var(--ink);padding:0 2px;border-radius:2px}',
-    '.srch-mob-btn{display:none}',
-    '.srch-overlay{display:none;position:fixed;inset:0;z-index:35;background:var(--paper);flex-direction:column;padding:12px}',
-    '.srch-overlay.srch-open{display:flex}',
-    '.srch-ov-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}',
-    '.srch-ov-top .srch-box{flex:1}',
-    '.srch-ov-close{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 12px;font:14px "Segoe UI",system-ui,sans-serif;cursor:pointer;flex:none}',
-    '.srch-overlay .srch-list{max-height:none;flex:1;overflow-y:auto;padding-bottom:16px}',
-    '@media(max-width:1000px){',
-    '  .srch-wrap{display:none}',
-    '  .srch-mob-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:8px;font:14px "Segoe UI",system-ui,sans-serif;cursor:pointer;flex:none;white-space:nowrap}',
-    '}'
-  ].join('\n');
-  document.head.appendChild(style);
 
   function norm(s) {
     return String(s || '')
@@ -165,16 +132,14 @@ function initSearch() {
 
   function renderResults(query, countEl, listEl) {
     const matches = findMatches(query);
-    countEl.textContent = matches.length ? (matches.length + ' sonuç') : 'Eşleşme yok';
+    countEl.textContent = !query.trim() ? '' : matches.length ? (matches.length + ' sonuç') : 'Eşleşme yok';
     listEl.innerHTML = matches.map(item => {
       const w = item.w;
       const name = esc(displayName(w));
-      const title = esc(w.title || '');
+      const title = w.title === w.author ? '' : esc(w.title || '');
       const fl = esc(floorLabels(w));
-      const dotColor = esc(w.color || '#6f685d');
       return '<button type="button" class="srch-item" data-srch-id="' + esc(w.id) + '">' +
         '<span class="srch-head">' +
-          '<i class="srch-dot" style="background:' + dotColor + '"></i>' +
           '<span class="srch-name">' + name + '</span>' +
           '<span class="srch-floor">' + fl + '</span>' +
         '</span>' +
@@ -197,7 +162,6 @@ function initSearch() {
   const wrap = document.createElement('div');
   wrap.className = 'srch-wrap';
   wrap.innerHTML =
-    '<h3>Ara</h3>' +
     '<div class="srch-box">' +
       '<input type="search" class="srch-input" placeholder="İsim, şiir, yer, etiket…" aria-label="Ara">' +
       '<button type="button" class="srch-clear" aria-label="Temizle">✕</button>' +

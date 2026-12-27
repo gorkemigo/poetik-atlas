@@ -1,35 +1,12 @@
 function initTour() {
-  if (document.getElementById('tur-style')) return;
+  if (document.querySelector('.tur-start')) return;
 
   const aside = $('aside');
   if (!aside) return;
 
-  const style = document.createElement('style');
-  style.id = 'tur-style';
-  style.textContent = [
-    '.tur-start{margin-top:8px}',
-    '.tur-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;background:var(--paper);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);font:14px "Segoe UI",system-ui,sans-serif}',
-    '.tur-btn{min-height:44px;padding:0 14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer;font:14px "Segoe UI",system-ui,sans-serif;white-space:nowrap;flex:none}',
-    '.tur-btn:hover{border-color:var(--ink)}',
-    '.tur-btn.tur-on{background:var(--accent);border-color:var(--accent);color:#fff}',
-    '.tur-btn.tur-exit{border-color:var(--ink);background:var(--ink);color:#fff}',
-    '.tur-info{font:600 14px Georgia,serif;color:var(--ink);padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:center}',
-    'body.tur-active #panel{padding-bottom:96px}',
-    '@media(max-width:1000px){',
-    '  .tur-start{width:auto;margin:0;flex:none;white-space:nowrap;padding:8px 12px}',
-    '}',
-    '@media(max-width:640px){',
-    '  .tur-bar{flex-wrap:wrap;gap:6px;padding:6px 8px}',
-    '  .tur-info{order:-1;flex:1 0 100%;padding:2px 6px}',
-    '  .tur-btn{flex:1 1 auto;padding:0 10px;font-size:13px}',
-    '  body.tur-active #panel{padding-bottom:120px}',
-    '}'
-  ].join('\n');
-  document.head.appendChild(style);
-
   const startBtn = document.createElement('button');
   startBtn.type = 'button';
-  startBtn.className = 'btn tur-start';
+  startBtn.className = 'tur-start';
   startBtn.textContent = 'Turu başlat';
 
   const floorsEl = $('#floors');
@@ -182,7 +159,7 @@ function initTour() {
     const prevBtn = document.createElement('button');
     prevBtn.type = 'button';
     prevBtn.className = 'tur-btn';
-    prevBtn.textContent = '◀ Önceki';
+    prevBtn.textContent = 'Önceki';
     prevBtn.addEventListener('click', prev);
 
     infoEl = document.createElement('div');
@@ -191,7 +168,7 @@ function initTour() {
     const nextBtn = document.createElement('button');
     nextBtn.type = 'button';
     nextBtn.className = 'tur-btn';
-    nextBtn.textContent = 'Sonraki ▶';
+    nextBtn.textContent = 'Sonraki';
     nextBtn.addEventListener('click', () => next(false));
 
     autoBtn = document.createElement('button');
